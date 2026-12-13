@@ -3,13 +3,14 @@ using UnityEngine.InputSystem;
 using Cysharp.Threading.Tasks;
 using System.Threading.Tasks;
 using System;
+using Unity.Netcode.Components;
 public class AttackAction : MonoBehaviour
 {
     [Header("Attack Settings")]
     public Weapon currentWeapon;
 
     [Header("Animation Settings")]
-    [SerializeField] private Animator anim;
+    [SerializeField] private NetworkAnimator anim;
     private bool readyToAttack = true;
 
     public void TryAttack()
