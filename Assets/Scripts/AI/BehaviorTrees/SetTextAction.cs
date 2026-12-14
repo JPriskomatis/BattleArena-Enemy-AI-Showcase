@@ -14,6 +14,9 @@ public partial class SetTextAction : Action
 
     protected override Status OnStart()
     {
+        var brain = GameObject.GetComponent<EnemyAIBrain>();
+        if(brain != null) brain.SetState(CurrentState.Value);
+
         if (UIState == null || UIState.Value == null) return Status.Failure;
 
         UIState.Value.text = $"Current State: {CurrentState.Value}";

@@ -34,13 +34,17 @@ public class PlayerMovement : NetworkBehaviour
 
     private readonly int SpeedHash = Animator.StringToHash("Speed");
 
-    public override void OnNetworkSpawn()
+    private void Awake()
     {
         controller = GetComponent<CharacterController>();
         anim = GetComponent<Animator>();
         noise = GetComponent<PlayerNoise>();
         playerInput = GetComponent<PlayerInput>();
+    }
+    public override void OnNetworkSpawn()
+    {
 
+        base.OnNetworkSpawn();
         if (!IsOwner) return;
 
         playerInput.enabled = true;
@@ -48,6 +52,13 @@ public class PlayerMovement : NetworkBehaviour
         cameraTransform = Camera.main.transform;
 
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+
+        Cursor.lockState = CursorLockMode.None;
     }
 
     public void OnMove(InputAction.CallbackContext context)

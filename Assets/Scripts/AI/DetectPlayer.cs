@@ -17,14 +17,20 @@ public class DetectPlayer : MonoBehaviour
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, detectionRadius, detectionMask);
 
-        if (colliders.Length > 0)
+        GameObject nearest = null;
+        float best = float.MaxValue;
+
+        foreach (var collider in colliders)
         {
-            DetectedTarget = colliders[0].gameObject;
+            float d = (collider.transform.position - transform.position).sqrMagnitude;
+            if (d < best)
+            {
+                best = d;
+                nearest = collider.transform.root.gameObject;
+            }
         }
-        else
-        {
-            DetectedTarget = null;
-        }
+        DetectedTarget = nearest;
+
         return DetectedTarget;
     }
 
