@@ -2217,7 +2217,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 104878121}
     - target: {fileID: 4915069289494087984, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4915069289494087984, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4915069289494087984, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
+      propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5140864800399649830, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
@@ -2247,10 +2255,6 @@ PrefabInstance:
     - target: {fileID: 7341607943615733700, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
       propertyPath: m_Name
       value: Enemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 8527013527394028833, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
-      propertyPath: m_Name
-      value: pf_HealthBar
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -6542,6 +6542,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: pf_HealthBar
       objectReference: {fileID: 0}
+    - target: {fileID: 8844786881910391688, guid: 3f3b0cf1006715d47b8865620a7945cc, type: 3}
+      propertyPath: m_Direction
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
