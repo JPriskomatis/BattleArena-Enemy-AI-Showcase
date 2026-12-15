@@ -3,6 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class LobbyManager : NetworkBehaviour
 {
@@ -14,6 +15,7 @@ public class LobbyManager : NetworkBehaviour
     [SerializeField] UnityEvent onJoinedLobby;
     [Tooltip("Raised only on the host. Show the Start button.")]
     [SerializeField] private UnityEvent onIsHost;
+
 
 
     private readonly NetworkVariable<int> playerCount = new(writePerm: NetworkVariableWritePermission.Server);

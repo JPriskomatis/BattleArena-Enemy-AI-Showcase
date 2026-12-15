@@ -13,9 +13,4 @@ public class HealthBar : MonoBehaviour
             hpImage.value = Mathf.Clamp01((float)current / maxHealth);
         }
     }
-
-    private void LateUpdate()
-    {
-        hpImage.transform.LookAt(Camera.main.transform.position);
-    }
 }
