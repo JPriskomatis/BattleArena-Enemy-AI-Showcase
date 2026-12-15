@@ -2176,6 +2176,10 @@ PrefabInstance:
       propertyPath: targetSet
       value: 
       objectReference: {fileID: 11400000, guid: 7bbf702e9256f0245affd40551c14fd1, type: 2}
+    - target: {fileID: 1077827561590856315, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
+      propertyPath: detectionRadius
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 1861532258657733837, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 124.47
@@ -2259,6 +2263,14 @@ PrefabInstance:
     - target: {fileID: 7341607943615733700, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7947323256173461974, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
+      propertyPath: fieldOfView
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7947323256173461974, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
+      propertyPath: detectionHeight
+      value: 1.78
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
