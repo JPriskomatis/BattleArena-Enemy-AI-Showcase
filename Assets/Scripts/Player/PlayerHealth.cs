@@ -20,6 +20,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     private readonly NetworkVariable<int> netHealth = new(writePerm: NetworkVariableWritePermission.Server);
 
     public Health Health {  get; private set; }
+    public bool isDead => netHealth.Value <= 0;
 
     [Header("Components")]
     private NetworkAnimator anim;
@@ -55,10 +56,11 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     private void OnNetHealthChanged(int previous, int current)
     {
         onHealthChanged?.Invoke(current, maxHealth);
-
-        if(previous > 0 && current <= 0)
+        
+        if (previous > 0 && current <= 0)
         {
             HandleDeath();
+            
         }
     }
 
@@ -75,8 +77,10 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     {
         if (!IsServer || Health.IsDead) return;
 
+        anim.SetTrigger("Hit");
+
         Health.TakeDamage(damage);
 
-        anim.SetTrigger("Hit");
+        
     }
 }

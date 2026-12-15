@@ -6,6 +6,7 @@ public class DetectPlayer : MonoBehaviour
     [SerializeField] private float detectionRadius = 10f;
     [SerializeField] private LayerMask detectionMask;
     [SerializeField] private bool showDebugVisuals = true;
+    [SerializeField] private TargetSet targetSet;
 
     public GameObject DetectedTarget
     {
@@ -15,22 +16,17 @@ public class DetectPlayer : MonoBehaviour
 
     public GameObject UpdateDetector()
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.position, detectionRadius, detectionMask);
+        ITargetable nearest = null;
+        float best = detectionRadius * detectionRadius;
 
-        GameObject nearest = null;
-        float best = float.MaxValue;
-
-        foreach (var collider in colliders)
+        foreach (var target in targetSet.Targets)
         {
-            float d = (collider.transform.position - transform.position).sqrMagnitude;
-            if (d < best)
-            {
-                best = d;
-                nearest = collider.transform.root.gameObject;
-            }
+            if (!target.IsTargetable) continue;
+            float d = (target.TargetTransform.position - transform.position).sqrMagnitude;
+            if (d <= best) { best = d; nearest = target; }
         }
-        DetectedTarget = nearest;
 
+        DetectedTarget = nearest != null ? nearest.TargetTransform.gameObject : null;
         return DetectedTarget;
     }
 
