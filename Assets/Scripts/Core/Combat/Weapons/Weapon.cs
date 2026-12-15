@@ -32,6 +32,9 @@ public class Weapon : MonoBehaviour
         var nm = NetworkManager.Singleton;
         if (nm != null && nm.IsListening && !nm.IsServer) return;
 
+        //Safeguard against hitting ourselves;
+        if(other.transform.root == transform.root) return;
+
         if (!other.TryGetComponent(out IDamageable damageable)) return;
 
         if (hitTracker.TryRegisterHit(damageable))

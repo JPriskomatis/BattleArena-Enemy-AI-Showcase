@@ -13,6 +13,7 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     [Header("Events")]
     [Tooltip("Raised on every machine when health changes")]
     [SerializeField] private UnityEvent<int, int> onHealthChanged;
+    [SerializeField] private UnityEvent OnDied;
 
     //We use writePerm so that only the server can change the value, so that a client can't cheat and make it netHealth.value = 9999;
     //We use readonly so that the variable object can't be replaced, but the .Value can still be changed;
@@ -21,10 +22,11 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     public Health Health {  get; private set; }
 
     [Header("Components")]
-    [SerializeField] private NetworkAnimator anim;
+    private NetworkAnimator anim;
     private void Awake()
     {
         Health = new Health(maxHealth);
+        anim = GetComponent<NetworkAnimator>();
     }
 
     public override void OnNetworkSpawn()
@@ -53,6 +55,20 @@ public class PlayerHealth : NetworkBehaviour, IDamageable
     private void OnNetHealthChanged(int previous, int current)
     {
         onHealthChanged?.Invoke(current, maxHealth);
+
+        if(previous > 0 && current <= 0)
+        {
+            HandleDeath();
+        }
+    }
+
+    private void HandleDeath()
+    {
+        OnDied?.Invoke();
+        if (IsOwner)
+        {
+            anim.SetTrigger("Death");
+        }
     }
 
     public void TakeDamage(int damage)
