@@ -4,26 +4,37 @@ using Unity.Netcode;
 using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class EnemyAIBrain : NetworkBehaviour, IDamageable
 {
-    [Header("Enemy Stats")]
-    [SerializeField] private int maxHealth = 100;
-    private readonly NetworkVariable<int> netHealth = new(writePerm: NetworkVariableWritePermission.Server);
+    [Header("Stats")]
+    [Tooltip("Starting and maximum health. Server applies damage; clients only mirror it.")]
+    [SerializeField, Min(1)] private int maxHealth = 100;
 
-    [Header("Enemy Components")]
+    [Header("Components")]
     [SerializeField] private Animator anim;
-    private NetworkAnimator netAnim;
 
-    [Header("AI Components")]
+    [Header("UI")]
+    [Tooltip("Shows the current AI state on every client.")]
+    [SerializeField] private TMP_Text stateLabel;
+
+    [Header("Events")]
+    [Tooltip("Raised on every machine when health changes. Args: (current, max).")]
+    [SerializeField] private UnityEvent<int, int> onHealthChanged;
+
+    // Network state: written by the server, read everywhere;
+    private readonly NetworkVariable<int> netHealth =
+        new(writePerm: NetworkVariableWritePermission.Server);
+    private readonly NetworkVariable<AIStates> netStates =
+        new(writePerm: NetworkVariableWritePermission.Server);
+
+    // Cached references;
+    private NetworkAnimator netAnim;
     private AIMovement aiMovement;
 
     public Health Health { get; private set; }
-
-    [Header("UI")]
-    [SerializeField] private TMP_Text stateLabel;
-
-    private readonly NetworkVariable<AIStates> netStates = new(writePerm: NetworkVariableWritePermission.Server);
 
     private void Awake()
     {
@@ -42,6 +53,7 @@ public class EnemyAIBrain : NetworkBehaviour, IDamageable
         netHealth.OnValueChanged += OnNetHealthChanged;
         netStates.OnValueChanged += OnStateChanged;
         ShowState(netStates.Value);
+        onHealthChanged?.Invoke(netHealth.Value, maxHealth);
 
         // Server runs the AI, so IsServer rather than IsOwner
         if (IsServer)
@@ -78,6 +90,8 @@ public class EnemyAIBrain : NetworkBehaviour, IDamageable
     private void OnNetHealthChanged(int previous, int current)
     {
         Debug.Log($"[{(IsServer ? "Server" : "Client")}] Enemy health: {previous} -> {current}", this);
+
+        onHealthChanged?.Invoke(current, maxHealth);
     }
 
     public void TakeDamage(int damage)

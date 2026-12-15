@@ -2216,13 +2216,9 @@ PrefabInstance:
       propertyPath: stateLabel
       value: 
       objectReference: {fileID: 104878121}
-    - target: {fileID: 5044978287432537524, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
-      propertyPath: anim
-      value: 
-      objectReference: {fileID: 8778327046586830895}
-    - target: {fileID: 5140864800399649830, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
-      propertyPath: m_Enabled
-      value: 1
+    - target: {fileID: 4915069289494087984, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5140864800399649830, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
       propertyPath: managedReferences[7048994572965774129].m_Value
@@ -2252,27 +2248,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
-    - target: {fileID: 8427395030646303382, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8260474035555236231, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
---- !u!114 &8778327046586830895 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1345793966290972580, guid: a8d530feb9b8e3d4aa52f2312a5c94b4, type: 3}
-  m_PrefabInstance: {fileID: 8778327046586830894}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
 --- !u!1001 &8813417302867059486
 PrefabInstance:
   m_ObjectHideFlags: 0
