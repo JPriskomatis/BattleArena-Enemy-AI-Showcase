@@ -135,11 +135,45 @@ Using an interface-based approach keeps the weapon system decoupled from specifi
 
 <img width="506" height="270" alt="image" src="https://github.com/user-attachments/assets/7dd8e087-f093-42b7-8864-ffa855785b05" />
 
+## Multiplayer (2-Player Co-op)
+
+The project has been extended into a **2-player online co-op** experience using **Netcode for GameObjects**, keeping the existing AI and combat systems while making every important decision **server-authoritative**.
+
+### Network Authority
+
+- **Players:** Own their movement, camera and animation for responsive controls.
+- **Enemy:** The Behavior Graph runs only on the server, and its health and AI state are replicated to clients.
+- **Damage & Health:** Processed on the server and stored in server-written `NetworkVariable`s, so clients can display health but never modify it.
+- **Noise:** Sent to the server through an RPC, so the enemy can hear both players.
+
+``` csharp
+private readonly NetworkVariable<int> netHealth =
+    new(writePerm: NetworkVariableWritePermission.Server);
+```
+
+### Target Selection
+
+Players register themselves in a ScriptableObject `TargetSet` when they spawn. `DetectPlayer` iterates over it and picks the nearest valid target, automatically ignoring dead players. The `TargetSet` is covered by EditMode tests.
+
+```csharp
+public interface ITargetable
+{
+    bool IsTargetable { get; }
+    Transform TargetTransform { get; }
+}
+```
+
+### Lobby & Player Spawning
+
+- **`LobbyManager`:** Tracks connected players and only lets the host start the match once both have joined.
+- **`PlayerSpawner`:** Waits until every client has loaded the arena, then spawns each player at their own spawn point with `SpawnAsPlayerObject`.
+- **Player Names:** Entered in the main menu, synced through the server and displayed above each character.
 
 ## Technologies & Tools
 
 - **Engine:** Unity 6
 - **AI:** Unity Behavior Graph
+- **Multiplayer:** Netcode For GameObjects
 - **Architecture:** Behavior Trees & Finite State Machines
 - **Programming Language:** C#
 - **Physics:** Unity Physics & Trigger Collisions
