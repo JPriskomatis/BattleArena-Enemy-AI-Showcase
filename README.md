@@ -9,6 +9,8 @@ A small AI-focused project developed in **Unity 6**, exploring intelligent enemy
 
 The goal of this project is to showcase practical AI implementation in a gameplay environment, focusing on decision-making, perception, combat, and state-driven behavior.
 
+> **Multiplayer:** A 2-player online co-op version built with Netcode for GameObjects (server-authoritative AI and combat, lobby, synced player names) lives on the [`multiplayer`](https://github.com/JPriskomatis/BattleArena/tree/multiplayer) branch.
+
 ## Overview
 
 The project combines two complementary AI concepts:
