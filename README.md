@@ -1,7 +1,6 @@
 [![Tests and Build](https://github.com/JPriskomatis/BattleArena-Enemy-AI-Showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/JPriskomatis/BattleArena-Enemy-AI-Showcase/actions/workflows/ci.yml)
 # BattleArena – Enemy AI & 2-Player Online Co-op
 
-
 https://github.com/user-attachments/assets/9ffb9f85-5e3b-49cb-854a-14005e2de768
 
 A gameplay-focused project developed in **Unity 6**, exploring intelligent enemy behavior through the combination of **Behavior Trees** and **Finite State Machines (FSM)** using Unity's built-in **Behavior Graph** system, and extending it into a **2-player online co-op** game with **Netcode for GameObjects**.
