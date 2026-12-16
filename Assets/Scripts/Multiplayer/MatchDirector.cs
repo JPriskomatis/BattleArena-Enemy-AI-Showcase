@@ -8,13 +8,30 @@ public class MatchDirector : NetworkBehaviour
 {
     [SerializeField] private float resultSeconds = 3f;
     [SerializeField] private UnityEvent onVictory;
+    [SerializeField] private UnityEvent onDefeat;
     [SerializeField] private UnityEvent onReturnToMenu;
-
+    private bool matchOver;
     public void EndMatchVictory()
     {
-        if (!IsServer) return;
+        if (!IsServer || matchOver) return;
 
+        matchOver = true;
         VictoryRPC();
+    }
+
+    public void EndMatchDefeat()
+    {
+        if (!IsServer || matchOver) return;
+
+        matchOver = true;
+        DefeatRPC();
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void DefeatRPC()
+    {
+        onDefeat?.Invoke();
+        StartCoroutine(ReturnAfterDelay());
     }
 
     [Rpc(SendTo.Everyone)]
