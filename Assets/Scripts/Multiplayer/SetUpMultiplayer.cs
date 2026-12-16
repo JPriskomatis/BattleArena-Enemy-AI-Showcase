@@ -18,6 +18,7 @@ public class SetUpMultiplayer : MonoBehaviour
     [SerializeField] private UnityEvent<string> onSessionCreated;
     [SerializeField] private UnityEvent<string> onError;
 
+    private IHostSession hostSession;
     private bool busy;
 
     public async void StartClient()
@@ -55,8 +56,8 @@ public class SetUpMultiplayer : MonoBehaviour
 
             var options = new SessionOptions { MaxPlayers = maxPlayers, IsPrivate = true }.WithRelayNetwork();
 
-            var session = await MultiplayerService.Instance.CreateSessionAsync(options);
-            onSessionCreated?.Invoke(session.Code);
+            hostSession = await MultiplayerService.Instance.CreateSessionAsync(options);
+            onSessionCreated?.Invoke(hostSession.Code);
         }
         catch (Exception e)
         {
@@ -81,6 +82,21 @@ public class SetUpMultiplayer : MonoBehaviour
             await AuthenticationService.Instance.SignInAnonymouslyAsync();
         }
         Debug.Log($"Signed in as {AuthenticationService.Instance.PlayerId}");
+    }
+
+    public async void LockSession()
+    {
+        if (hostSession == null) return;
+
+        try
+        {
+            hostSession.IsLocked = true;
+            await hostSession.SavePropertiesAsync();
+        }
+        catch(Exception e)
+        {
+            Debug.LogException(e);
+        }
     }
 
     

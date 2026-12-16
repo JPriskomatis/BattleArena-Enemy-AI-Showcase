@@ -15,6 +15,8 @@ public class LobbyManager : NetworkBehaviour
     [SerializeField] UnityEvent onJoinedLobby;
     [Tooltip("Raised only on the host. Show the Start button.")]
     [SerializeField] private UnityEvent onIsHost;
+    [Tooltip("Server only, raised just before the arena loads")]
+    [SerializeField] private UnityEvent onGameStarting;
 
 
 
@@ -49,6 +51,7 @@ public class LobbyManager : NetworkBehaviour
     {
         if(!IsServer || playerCount.Value < requiredPlayers) return;
 
+        onGameStarting?.Invoke();
         var status = NetworkManager.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single);
 
         if(status != SceneEventProgressStatus.Started)
