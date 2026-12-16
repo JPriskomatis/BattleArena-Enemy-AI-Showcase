@@ -6,7 +6,7 @@ public class Billboard : MonoBehaviour
 
     private void Start()
     {
-        cam = Camera.main.transform;
+        cam = Camera.main ? Camera.main.transform : null;
 
         if(cam == null)
         {
