@@ -1,29 +1,87 @@
+using System;
+using System.Threading.Tasks;
 using TMPro;
 using Unity.Netcode;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
+using Unity.Services.Multiplayer;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class SetUpMultiplayer : MonoBehaviour
 {
     [SerializeField] private TMP_InputField playerName;
+    [SerializeField] private TMP_InputField joinCodeInput;
+    [SerializeField] private int maxPlayers = 2;
 
-    public void StartClient()
+    [Tooltip("Host only. Passes the join code")]
+    [SerializeField] private UnityEvent<string> onSessionCreated;
+    [SerializeField] private UnityEvent<string> onError;
+
+    private bool busy;
+
+    public async void StartClient()
     {
-        if (playerName.text == "") return;
+        if(busy || string.IsNullOrWhiteSpace(playerName.text) || string.IsNullOrWhiteSpace(joinCodeInput.text)) return;
 
-        LocalPlayerProfile.Name = playerName.text;
-        NetworkManager.Singleton.StartClient();
+        busy = true;
+
+        try
+        {
+            LocalPlayerProfile.Name = playerName.text;
+
+            await EnsureSignedInAsync();
+            await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCodeInput.text);
+        }
+        catch(Exception e)
+        {
+            Debug.LogException(e); onError?.Invoke(e.Message);
+        }
+        finally
+        {
+            busy = false;
+        }
     }
-    public void StartHost()
+    public async void StartHost()
     {
-        if (playerName.text == "") return;
+        if (busy || string.IsNullOrWhiteSpace(playerName.text)) return;
 
-        LocalPlayerProfile.Name = playerName.text;
-        NetworkManager.Singleton.StartHost();
+        busy = true;
+
+        try
+        {
+            LocalPlayerProfile.Name = playerName.text;
+            await EnsureSignedInAsync();
+
+            var options = new SessionOptions { MaxPlayers = maxPlayers, IsPrivate = true }.WithRelayNetwork();
+
+            var session = await MultiplayerService.Instance.CreateSessionAsync(options);
+            onSessionCreated?.Invoke(session.Code);
+        }
+        catch (Exception e)
+        {
+            Debug.LogException(e); onError?.Invoke(e.Message);
+        
+        }
+        finally
+        {
+            busy = false;
+        }
     }
 
-    public void StartServer()
+    private static async Task EnsureSignedInAsync()
     {
+        if (UnityServices.State == ServicesInitializationState.Uninitialized)
+        {
+            await UnityServices.InitializeAsync();
+        }
 
-        NetworkManager.Singleton.StartServer();
+        if (!AuthenticationService.Instance.IsSignedIn)
+        {
+            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
+        Debug.Log($"Signed in as {AuthenticationService.Instance.PlayerId}");
     }
+
+    
 }
