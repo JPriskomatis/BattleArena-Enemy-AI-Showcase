@@ -1,8 +1,13 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : NetworkBehaviour
 {
+    private PlayerInput playerInput;
+
+    [SerializeField] private GameObject followCam;
+
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private float walkSpeed = 2f;
     [SerializeField] private float runSpeed = 5f;
@@ -29,20 +34,44 @@ public class PlayerMovement : MonoBehaviour
 
     private readonly int SpeedHash = Animator.StringToHash("Speed");
 
-    private void Start()
+    private void Awake()
     {
         controller = GetComponent<CharacterController>();
         anim = GetComponent<Animator>();
         noise = GetComponent<PlayerNoise>();
+        playerInput = GetComponent<PlayerInput>();
+    }
+    public override void OnNetworkSpawn()
+    {
+
+        base.OnNetworkSpawn();
+        if (!IsOwner) return;
+
+        playerInput.enabled = true;
+        followCam.SetActive(true);
+        cameraTransform = Camera.main.transform;
+
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+
+        Cursor.lockState = CursorLockMode.None;
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        if (!IsOwner) return;
+
         moveInput = context.ReadValue<Vector2>();
     }
 
     public void OnRun(InputAction.CallbackContext context)
     {
+        if (!IsOwner) return;
+
         if (context.performed)
         {
             isRunning = true;
@@ -54,6 +83,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (!IsOwner) return;
 
         Vector3 forward = cameraTransform.forward;
         Vector3 right = cameraTransform.right;
@@ -82,6 +112,11 @@ public class PlayerMovement : MonoBehaviour
         {
             Quaternion toRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, cameraRotateSpeed * Time.deltaTime);
+        }
+
+        if (controller.isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
         }
 
         velocity.y += gravity * Time.deltaTime;

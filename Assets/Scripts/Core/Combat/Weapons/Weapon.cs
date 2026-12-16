@@ -1,11 +1,11 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using BattleArena.Core;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
     public SOWeapon weapon;
-    private List<IDamageable> damagedEnemies = new List<IDamageable>();
 
     [SerializeField] private Collider attackCollider;
 
@@ -29,6 +29,12 @@ public class Weapon : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        var nm = NetworkManager.Singleton;
+        if (nm != null && nm.IsListening && !nm.IsServer) return;
+
+        //Safeguard against hitting ourselves;
+        if(other.transform.root == transform.root) return;
+
         if (!other.TryGetComponent(out IDamageable damageable)) return;
 
         if (hitTracker.TryRegisterHit(damageable))
