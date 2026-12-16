@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Behavior;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class EnemySpawner : NetworkBehaviour
@@ -10,7 +11,8 @@ public class EnemySpawner : NetworkBehaviour
     [SerializeField] private NetworkObject enemyPrefab;
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private List<GameObject> patrolPoints;
-
+    [Tooltip("Server only, raised when the spawned enemy dies.")]
+    [SerializeField] private UnityEvent onEnemiesDefeated;
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
@@ -33,6 +35,9 @@ public class EnemySpawner : NetworkBehaviour
     private void SpawnEnemy()
     {
         NetworkObject enemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+
+        //We register the listener of the event to when the enemy dies;
+        enemy.GetComponent<EnemyAIBrain>().Health.Died += () => onEnemiesDefeated?.Invoke();
 
         var agent = enemy.GetComponent<BehaviorGraphAgent>();
 

@@ -188,7 +188,7 @@ MonoBehaviour:
         BlackboardGroupReferences: []
         Root:
           rid: 7048994684809511327
-        m_VersionTimestamp: 639329402184447026
+        m_VersionTimestamp: 639330357067705662
     - rid: 7048994547927613754
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -874,8 +874,6 @@ MonoBehaviour:
           rid: 7048994684809511334
         CurrentState:
           rid: 7048994660947066894
-        UIState:
-          rid: 7048994684809511344
     - rid: 7048994684809511340
       type: {class: SwitchComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -934,16 +932,6 @@ MonoBehaviour:
           rid: 7048994660947066884
         Detector:
           rid: 7048994660947066889
-    - rid: 7048994684809511344
-      type: {class: 'ComponentToComponentBlackboardVariable`2[[TMPro.TextMeshProUGUI, Unity.TextMeshPro],[TMPro.TMP_Text, Unity.TextMeshPro]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
-        m_LinkedVariable:
-          rid: 7048994660947066895
     - rid: 7048994684809511345
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -1743,7 +1731,7 @@ MonoBehaviour:
   - rid: 7048994572772312002
   - rid: 7048994572794593377
   - rid: 7048994572965774326
-  m_VersionTimestamp: 639329402184447026
+  m_VersionTimestamp: 639330357067705662
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: -2061850783785648305}
   m_RuntimeGraph: {fileID: -160250654845328519}
@@ -1982,7 +1970,7 @@ MonoBehaviour:
     NamedChildren: []
     IsPlaceholder: 0
   - Name: SetTextAction
-    Story: 'Set [UIState] text to [CurrentState]'
+    Story: 'Set enemy state to [CurrentState]'
     RuntimeTypeString: SetTextAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     RuntimeTypeID:
       m_Value0: 576116337627535057
@@ -1991,10 +1979,6 @@ MonoBehaviour:
     - Name: CurrentState
       Type:
         m_SerializableType: AIStates, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      Tooltip: 
-    - Name: UIState
-      Type:
-        m_SerializableType: TMPro.TMP_Text, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
     IsPlaceholder: 0
@@ -2759,7 +2743,7 @@ MonoBehaviour:
     - rid: 7048994555218887024
       type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: 2452.424, y: -1187.5997}
+        Position: {x: 2326.8232, y: -1187.5997}
         ID:
           m_Value0: 1919561970856833688
           m_Value1: 5107190819683747873
@@ -6757,7 +6741,6 @@ MonoBehaviour:
           m_Value1: 14644984684057556957
         m_FieldValues:
         - rid: 7048994572965774329
-        - rid: 7048994572965774330
     - rid: 7048994572965774327
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -6788,16 +6771,6 @@ MonoBehaviour:
           rid: 7048994572965774331
         LinkedVariable:
           rid: 7048994573060145503
-    - rid: 7048994572965774330
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: UIState
-        Type:
-          m_SerializableType: TMPro.TMP_Text, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        LocalValue:
-          rid: 7048994572965774332
-        LinkedVariable:
-          rid: 7048994573060145333
     - rid: 7048994572965774331
       type: {class: 'BlackboardVariable`1[[AIStates, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -6806,24 +6779,6 @@ MonoBehaviour:
           m_Value1: 0
         Name: 
         m_Value: 0
-    - rid: 7048994572965774332
-      type: {class: 'BlackboardVariable`1[[TMPro.TMP_Text, Unity.TextMeshPro]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
-    - rid: 7048994573060145333
-      type: {class: 'TypedVariableModel`1[[TMPro.TextMeshProUGUI, Unity.TextMeshPro]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        ID:
-          m_Value0: 3026008236224280331
-          m_Value1: 13659495080816674321
-        Name: UIStateName
-        IsExposed: 1
-        m_IsShared: 0
-        m_Value: {fileID: 0}
     - rid: 7048994573060145503
       type: {class: 'TypedVariableModel`1[[AIStates, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:

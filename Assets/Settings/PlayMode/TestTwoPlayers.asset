@@ -44,7 +44,7 @@ MonoBehaviour:
         m_Settings:
           PlayerTag: 
           RoleMask: 1
-          InitialScene: {fileID: 102900000, guid: cc19bbfc9f253744aa6545b4f4b72e40, type: 3}
+          InitialScene: {fileID: 102900000, guid: adf6e664ec08f744b9dfc7c16dd65e87, type: 3}
         m_Decorators: []
     - rid: 7048994646127018206
       type: {class: 'InstanceItem`2[[Unity.Multiplayer.PlayMode.Editor.LocalPlayerController, UnityEditor.MultiplayerModule],[Unity.Multiplayer.PlayMode.Editor.LocalPlayerController/InstanceSettings, UnityEditor.MultiplayerModule]]', ns: Unity.Multiplayer.PlayMode.Editor, asm: UnityEditor.MultiplayerModule}

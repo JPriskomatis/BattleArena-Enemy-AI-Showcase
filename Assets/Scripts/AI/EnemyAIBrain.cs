@@ -23,6 +23,8 @@ public class EnemyAIBrain : NetworkBehaviour, IDamageable
     [Header("Events")]
     [Tooltip("Raised on every machine when health changes. Args: (current, max).")]
     [SerializeField] private UnityEvent<int, int> onHealthChanged;
+    [Tooltip("Server only. Wire: BehaviorGraphAgent.End, NavMeshAgent.enabled=false, AttackAction.FinishAttack.")]
+    [SerializeField] private UnityEvent onDied;
 
     // Network state: written by the server, read everywhere;
     private readonly NetworkVariable<int> netHealth =
@@ -104,6 +106,11 @@ public class EnemyAIBrain : NetworkBehaviour, IDamageable
 
     private void OnDied()
     {
+        SetState(AIStates.Death);
+        netAnim.ResetTrigger("Attack");
+        netAnim.SetTrigger("Death");
+
+        onDied?.Invoke();
         // The agent will enter the Death state
         Debug.Log($"{name} died", this);
     }
