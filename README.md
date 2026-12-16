@@ -18,6 +18,11 @@ The project is built around three connected systems:
 
 By combining these approaches, the AI can react dynamically to its surroundings while maintaining structured and predictable behavior, both in single-player and when shared across the network.
 
+
+Multiplayer Co-op Showcase using Unity's Multiplayer Play Mode
+https://github.com/user-attachments/assets/2b5de569-3409-4653-a822-9329e298403b
+
+
 ## AI Architecture
 
 ### Finite State Machine
@@ -106,35 +111,6 @@ This allows AI agents to detect targets based on both their position and visibil
   - `HeardNoise`
 
 This allows enemies to investigate sounds and react to player movement, creating opportunities for stealth-oriented gameplay.
-
-## Combat System
-
-The project also includes a modular combat implementation.
-
-### Attack Handling
-- Uses animation triggers to initiate attacks.
-- Implements an attack cooldown based on the equipped weapon's attack speed.
-- Uses animation events to control the actual damage window.
-
-### Weapon System
-- Enables and disables the weapon's attack collider during the appropriate animation frames.
-- Detects targets through trigger collisions.
-- Uses an `IDamageable` interface to support different damageable entities.
-- Prevents the same target from receiving multiple hits during a single attack.
-
-### Damage Interface
-
-```csharp
-public interface IDamageable
-{
-    public void TakeDamage(int damage);
-}
-```
-
-Using an interface-based approach keeps the weapon system decoupled from specific enemy implementations and makes it easier to extend.
-
-<img width="506" height="270" alt="image" src="https://github.com/user-attachments/assets/7dd8e087-f093-42b7-8864-ffa855785b05" />
-
 
 ## Multiplayer (2-Player Co-op)
 
@@ -272,6 +248,35 @@ if (NetworkManager.Singleton.IsListening)
 
 
 Routing every way a match can end through the same two components keeps the flow predictable. Victory, defeat, a disconnect and the host leaving all finish in the same, clean state.
+
+## Combat System
+
+The project also includes a modular combat implementation.
+
+### Attack Handling
+- Uses animation triggers to initiate attacks.
+- Implements an attack cooldown based on the equipped weapon's attack speed.
+- Uses animation events to control the actual damage window.
+
+### Weapon System
+- Enables and disables the weapon's attack collider during the appropriate animation frames.
+- Detects targets through trigger collisions.
+- Uses an `IDamageable` interface to support different damageable entities.
+- Prevents the same target from receiving multiple hits during a single attack.
+
+### Damage Interface
+
+```csharp
+public interface IDamageable
+{
+    public void TakeDamage(int damage);
+}
+```
+
+Using an interface-based approach keeps the weapon system decoupled from specific enemy implementations and makes it easier to extend.
+
+<img width="506" height="270" alt="image" src="https://github.com/user-attachments/assets/7dd8e087-f093-42b7-8864-ffa855785b05" />
+
 
 ## Testing & CI
 - EditMode tests (NUnit) on perception, CameraZoom and combat rules, plus 3 PlayMode physics tests
