@@ -21,8 +21,7 @@ By combining these approaches, the AI can react dynamically to its surroundings 
 
 Multiplayer Co-op Showcase using Unity's Multiplayer Play Mode
 
-
-https://github.com/user-attachments/assets/2b5de569-3409-4653-a822-9329e298403b
+https://github.com/user-attachments/assets/8ea4666d-ee3f-4df0-af4c-9bf145ce2ae6
 
 
 ## AI Architecture
