@@ -1,0 +1,5 @@
+Fredoka-SemiBold.ttf: static SemiBold (wght 600) instance of Fredoka.
+Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+
+All PNG sprites in this folder were generated for BattleArena and are free to use in this project.
